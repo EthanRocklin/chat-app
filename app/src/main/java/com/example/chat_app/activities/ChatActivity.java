@@ -23,6 +23,7 @@ import com.google.firebase.firestore.QuerySnapshot;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -50,7 +51,7 @@ public class ChatActivity extends AppCompatActivity {
     }
 
     /**
-     *
+     * This method sets all UI listeners needed to make the chat activity functional.
      */
     private void setListeners() {
         binding.imageBack.setOnClickListener(v -> onBackPressed());
@@ -58,7 +59,7 @@ public class ChatActivity extends AppCompatActivity {
     }
 
     /**
-     *
+     * This method initializes all class fields and chatRecyclerView.
      */
     private void init() {
         preferenceManager = new PreferenceManager(getApplicationContext());
@@ -93,13 +94,15 @@ public class ChatActivity extends AppCompatActivity {
     }
 
     /**
-     *
+     * This method adds a Firestore listener for when a new message is received in a chat
+     * between two users.
      */
     private final EventListener<QuerySnapshot> eventListener = ((value, error) -> {
         if (error != null) {
             return;
         }
-        //
+        // Prepares the content for the chat between the logged-in user and the selected receiving user
+        // when new messages are received
         if (value != null) {
             int count = chatMessages.size();
             for (DocumentChange docChange : value.getDocumentChanges()) {
@@ -114,25 +117,25 @@ public class ChatActivity extends AppCompatActivity {
                     chatMessages.add(chatMessage);
                 }
             }
-            Collections.sort(chatMessages, (obj1, obj2) -> obj1.getDateObject().compareTo(obj2.getDateObject()));
+            Collections.sort(chatMessages, Comparator.comparing(ChatMessage::getDateObject));
             if (count == 0) {
                 chatAdapter.notifyDataSetChanged();
             } else {
                 chatAdapter.notifyItemRangeInserted(count, chatMessages.size() - count);
                 binding.chatRecyclerView.smoothScrollToPosition(chatMessages.size() - 1);
             }
-            //
+            // Displays the contents of the conversation once loaded
             binding.chatRecyclerView.setVisibility(View.VISIBLE);
         }
-        //
+        // Gets rid of the progress bar after the chat content has loaded and displayed
         binding.progressBar.setVisibility(View.GONE);
     });
 
 
     /**
-     *
-     * @param encodedImage
-     * @return
+     * This method retrieves a user's profile image as a raster image.
+     * @param encodedImage an encoded String representation of the user's profile image
+     * @return a Bitmap object as the raster image
      */
     private Bitmap getBitmapFromEncodedString(String encodedImage) {
         byte[] bytes = Base64.decode(encodedImage, Base64.DEFAULT);
@@ -140,16 +143,16 @@ public class ChatActivity extends AppCompatActivity {
     }
 
     /**
-     *
-     * @param date
-     * @return
+     * This method retrieves a timestamp that is easily readable.
+     * @param date a Date object to construct the timestamp from
+     * @return a String as the formatted timestamp
      */
     private String getReadableDateTime (Date date) {
         return new SimpleDateFormat("MMM dd, yyyy - hh:mm a", Locale.getDefault()).format(date);
     }
 
     /**
-     *
+     * This method loads the details of the receiving user.
      */
     private void loadReceiverDetails() {
         receiver = (User) getIntent().getSerializableExtra(Constants.KEY_USER);
@@ -157,20 +160,21 @@ public class ChatActivity extends AppCompatActivity {
     }
 
     /**
-     *
+     * This method handles the logic of sending a message and storing its
+     * contents in the Firestore database.
      */
     private void sendMessage() {
         String text = binding.inputMessage.getText().toString().trim();
         if (text.isEmpty()) {
             return;
         }
-        //
+        // Constructs a HashMap that represents a single message to be stored in the database
         HashMap<String, Object> message = new HashMap<>();
         message.put(Constants.KEY_SENDER_ID, preferenceManager.getString(Constants.KEY_USER_ID));
         message.put(Constants.KEY_RECEIVER_ID, receiver.getId());
         message.put(Constants.KEY_MESSAGE, text);
         message.put(Constants.KEY_TIMESTAMP, new Date());
-        //
+        // Adds the message to the Firestore database
         database.collection(Constants.KEY_COLLECTION_CHAT).add(message)
                 .addOnFailureListener(e -> Log.e("ChatActivity", "Send failed", e));
         binding.inputMessage.setText(null);

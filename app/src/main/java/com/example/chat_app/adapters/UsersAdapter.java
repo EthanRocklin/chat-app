@@ -25,6 +25,8 @@ public class UsersAdapter extends RecyclerView.Adapter<UsersAdapter.UserViewHold
         this.userListener = userListener;
     }
 
+    // Next three methods are required for the class extension RecyclerView.Adapter<UsersAdapter.UserViewHolder>
+
     @NonNull
     @Override
     public UserViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
@@ -44,14 +46,15 @@ public class UsersAdapter extends RecyclerView.Adapter<UsersAdapter.UserViewHold
     }
 
     /**
-     *
+     * This class represents the ViewHolder for a row in the Users list, which are
+     * the users the logged-in user has an existing chat thread with.
      */
     class UserViewHolder extends RecyclerView.ViewHolder {
         ItemContainerUserBinding binding;
 
         /**
-         *
-         * @param itemContainerUserBinding
+         * The constructor for the UserViewHolder class.
+         * @param itemContainerUserBinding the view binding for the user account's row
          */
         public UserViewHolder(ItemContainerUserBinding itemContainerUserBinding) {
             super(itemContainerUserBinding.getRoot());
@@ -59,8 +62,10 @@ public class UsersAdapter extends RecyclerView.Adapter<UsersAdapter.UserViewHold
         }
 
         /**
-         *
-         * @param user
+         * This method sets data for the user row, including the user's name, email,
+         * and profile image. It also sets a listener for navigating to the
+         * corresponding chat thread.
+         * @param user a User object that contains the data for the user row
          */
         void setUserData(User user) {
             binding.textName.setText(user.getName());
@@ -71,12 +76,12 @@ public class UsersAdapter extends RecyclerView.Adapter<UsersAdapter.UserViewHold
     }
 
     /**
-     *
-     * @param endcodedImage
-     * @return
+     * This method retrieves a profile image for a user account's row.
+     * @param encodedImage the encoded String representation of the user's profile image
+     * @return a Bitmap representing a raster image of the user's profile image
      */
-    private Bitmap getUserImage(String endcodedImage) {
-        byte[] bytes = Base64.decode(endcodedImage, Base64.DEFAULT);
+    private Bitmap getUserImage(String encodedImage) {
+        byte[] bytes = Base64.decode(encodedImage, Base64.DEFAULT);
         return BitmapFactory.decodeByteArray(bytes, 0, bytes.length);
     }
 

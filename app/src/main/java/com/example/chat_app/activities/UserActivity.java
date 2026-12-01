@@ -36,14 +36,14 @@ public class UserActivity extends AppCompatActivity implements UserListener {
     }
 
     /**
-     *
+     * This method sets all UI listeners needed to make the user activity functional.
      */
     private void setListeners() {
         binding.imageBack.setOnClickListener(v -> onBackPressed());
     }
 
     /**
-     *
+     * This method retrieves the available users the logged-in user can chat with.
      */
     private void getUsers() {
         loading(true);
@@ -58,22 +58,16 @@ public class UserActivity extends AppCompatActivity implements UserListener {
                             if (currentUserId.equals(snapshot.getId())) {
                                 continue;
                             }
-                            //
+                            // Constructs and adds to the list of available user
                             User user = new User();
                             user.setName(snapshot.getString(Constants.KEY_FIRST_NAME));
                             user.setEmail(snapshot.getString(Constants.KEY_EMAIL));
                             user.setImage(snapshot.getString(Constants.KEY_IMAGE));
                             user.setId(snapshot.getId());
                             user.setToken(snapshot.getString(Constants.KEY_FCM_TOKEN));
-
-                            Log.d("UserActivity", "docId=" + snapshot.getId()
-                                    + " userid=" + snapshot.getString(Constants.KEY_USER_ID)
-                                    + " fields=" + snapshot.getData().keySet()
-                                    + " | user.getId()=" + user.getId());
-
                             users.add(user);
                         }
-                        //
+                        // If there are users to add to the list of available users
                         if (users.size() > 0) {
                             UsersAdapter usersAdapater = new UsersAdapter(users, this);
                             binding.usersRecyclerView.setAdapter(usersAdapater);
@@ -88,8 +82,8 @@ public class UserActivity extends AppCompatActivity implements UserListener {
     }
 
     /**
-     *
-     * @param isLoading
+     * This method manages the display of a progress bar when users are loading.
+     * @param isLoading a boolean value indicating if the user data is still loading or not
      */
     private void loading(Boolean isLoading) {
         if (isLoading) {
@@ -100,7 +94,7 @@ public class UserActivity extends AppCompatActivity implements UserListener {
     }
 
     /**
-     *
+     * This method displays an error message indicating that no users are available.
      */
     private void showErrorMessage() {
         binding.textErrorMessage.setText(String.format("%s", "No users available"));
@@ -108,8 +102,9 @@ public class UserActivity extends AppCompatActivity implements UserListener {
     }
 
     /**
-     *
-     * @param user
+     * This method starts a new chat activity when the user clicks on a user
+     * in their conversation list to chat with.
+     * @param user a User object as the user the logged-in user clicked on
      */
     @Override
     public void onUserClicked(User user) {

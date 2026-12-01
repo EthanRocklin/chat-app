@@ -36,7 +36,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     /**
-     *
+     * This method sets all UI listeners needed to make the main activity functional.
      */
     private void setListeners() {
         binding.imageLogout.setOnClickListener(v -> logout());
@@ -44,7 +44,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     /**
-     *
+     * This method loads the logged-in user's name and profile image on the main activity page.
      */
     private void loadUserDetails() {
         binding.textName.setText(preferenceManager.getString(Constants.KEY_FIRST_NAME));
@@ -54,15 +54,16 @@ public class MainActivity extends AppCompatActivity {
     }
 
     /**
-     *
+     * This method adds a listener for retrieving a Firestore Cloud Messaging (FCM) token when
+     * a connection to FirebaseMessaging is successful.
      */
     private void getToken() {
         FirebaseMessaging.getInstance().getToken().addOnSuccessListener(this::updateToken);
     }
 
-    // TODO : Logout Button is not working
     /**
-     *
+     * This method handles the logic for logging the user out of the application. It
+     * displays an on-screen notification indicating a successful or failed logout.
      */
     private void logout() {
         showToast("Logging out...");
@@ -80,16 +81,17 @@ public class MainActivity extends AppCompatActivity {
     }
 
     /**
-     *
-     * @param message
+     * This method displays a given String as an on-screen notification.
+     * @param message a String to display
      */
     private void showToast(String message) {
         Toast.makeText(getApplicationContext(), message, Toast.LENGTH_SHORT).show();
     }
 
     /**
-     *
-     * @param token
+     * Updates the device's Firebase Cloud Message (FCM) token when the main activity
+     * launches.
+     * @param token a String representation of the FCM token
      */
     private void updateToken(String token) {
         FirebaseFirestore database = FirebaseFirestore.getInstance();

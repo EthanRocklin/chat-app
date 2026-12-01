@@ -15,23 +15,26 @@ import java.util.List;
 
 public class ChatAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
-    private Bitmap receiverProfileImage;
+    private final Bitmap receiverProfileImage;
     private final List<ChatMessage> chatMessages;
     private final String senderID;
     private static final int VIEW_TYPE_RECEIVED = 2;
     private static final int VIEW_TYPE_SENT = 1;
 
     /**
-     *
-     * @param chatMessages
-     * @param receiverProfileImage
-     * @param senderID
+     * This is the constructor for the chat adapter.
+     * @param chatMessages a list of ChatMessage objects, which constitutes the entirety
+     *                     of a conversion
+     * @param receiverProfileImage a Bitmap as the receiving user's profile image
+     * @param senderID a String as the sending user's unique ID
      */
     public ChatAdapter(List<ChatMessage> chatMessages, Bitmap receiverProfileImage, String senderID) {
         this.receiverProfileImage = receiverProfileImage;
         this.chatMessages = chatMessages;
         this.senderID = senderID;
     }
+
+    // Required methods for the class extension RecyclerView.Adapter<RecyclerView.ViewHolder>
 
     @NonNull
     @Override
@@ -70,7 +73,9 @@ public class ChatAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     }
 
     /**
-     *
+     * This inner class is the ViewHolder for the sender's messages. It contains
+     * its own view binding, and a setData() method for assigning the text content
+     * and timestamp for each message in the UI.
      */
     static class SendMessageViewHolder extends RecyclerView.ViewHolder {
 
@@ -82,8 +87,9 @@ public class ChatAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         }
 
         /**
-         *
-         * @param message
+         * This method sets the text content and time stamp for a message in
+         * the user interface.
+         * @param message a ChatMessage object as a single message from the sender.
          */
         void setData(ChatMessage message) {
             binding.textMessage.setText(message.getMessage());
@@ -92,7 +98,9 @@ public class ChatAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     }
 
     /**
-     *
+     * This inner class is the ViewHolder for the receiver's messages. It contains
+     * its own view binding, and a setData() method for assigning the text content
+     * and timestamp for each message in the UI.
      */
     static class ReceiverMessageViewHolder extends RecyclerView.ViewHolder {
 
@@ -104,8 +112,9 @@ public class ChatAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         }
 
         /**
-         *
-         * @param message
+         * This method sets the text content and time stamp for a message in
+         * the user interface.
+         * @param message a ChatMessage object as a single message from the receiver.
          */
         void setData(ChatMessage message, Bitmap receiverProfileImage) {
             binding.textMessage.setText(message.getMessage());

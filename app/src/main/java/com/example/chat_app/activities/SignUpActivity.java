@@ -53,7 +53,9 @@ public class SignUpActivity extends AppCompatActivity {
     }
 
     /**
-     *
+     * This variable includes a callback for when the user selects an image for their
+     * profile or cancels the selection so they can safely get back to the Create Account
+     * page with the selected image (if applicable).
      */
     private final ActivityResultLauncher<Intent> pickImage = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
@@ -67,7 +69,7 @@ public class SignUpActivity extends AppCompatActivity {
                         binding.textAddImage.setVisibility(View.GONE);
                         encodedImage = encodeImage(bitmap);
                     } catch (FileNotFoundException e) {
-                       Log.d("WARNING", "Image file not found");
+                        Log.d("WARNING", "Image file not found");
                     }
                 }
             });
