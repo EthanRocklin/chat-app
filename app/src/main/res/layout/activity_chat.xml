@@ -15,7 +15,7 @@
         android:layout_height="0dp"
         android:layout_marginBottom="16dp"
         android:background="@drawable/background_content_top"
-        app:layout_constraintBottom_toTopOf="@+id/layoutSend"
+        app:layout_constraintBottom_toTopOf="@+id/inputMessage"
         app:layout_constraintTop_toTopOf="parent" />
 
     <View
@@ -59,7 +59,7 @@
         app:layout_constraintBottom_toBottomOf="@id/viewBackground"
         app:layout_constraintTop_toBottomOf="@id/viewSupporter"
         app:stackFromEnd="true"/>
-    
+
     <ProgressBar
         android:id="@+id/progressBar"
         android:layout_width="25dp"
@@ -100,7 +100,6 @@
         android:tint="@color/primary"
         android:src="@drawable/ic_info"/>
 
-
     <FrameLayout
         android:id="@+id/layoutSend"
         android:layout_width="40dp"
@@ -124,21 +123,28 @@
     <EditText
         android:id="@+id/inputMessage"
         android:layout_width="0dp"
-        android:layout_height="40dp"
+        android:layout_height="wrap_content"
+        android:minHeight="40dp"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="8dp"
         android:layout_marginBottom="16dp"
         android:background="@drawable/background_chat_input"
+        android:gravity="center_vertical"
         android:hint="@string/hint_type_message"
-        android:imeOptions="actionDone"
-        android:inputType="text"
         android:importantForAutofill="no"
+        android:inputType="textMultiLine|textCapSentences"
+        android:maxLines="4"
+        android:overScrollMode="ifContentScrolls"
         android:paddingStart="16dp"
+        android:paddingTop="8dp"
         android:paddingEnd="16dp"
-        android:textColor="@color/primary_text"
+        android:paddingBottom="8dp"
+        android:scrollbars="vertical"
+        android:textColor="@color/secondary_text"
         android:textColorHint="@color/hint_color"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@id/layoutSend"
-        app:layout_constraintStart_toStartOf="parent"/>
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

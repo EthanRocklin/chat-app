@@ -13,4 +13,6 @@
     <string name="sign_in">Login</string>
     <string name="label_chats">Chats</string>
     <string name="hint_type_message">Type your message...</string>
+    <string name="label_available_users">Available Users</string>
+    <string name="hint_search_by">Search by name or email</string>
 </resources>
