@@ -18,12 +18,12 @@
 
     <TextView
         android:id="@+id/textMessage"
-        android:layout_marginStart="10dp"
+        android:layout_marginStart="6dp"
         android:background="@drawable/background_received_message"
         app:layout_constraintWidth_max="wrap"
+        app:layout_constraintWidth_percent="0.75"
         app:layout_constraintStart_toEndOf="@id/imageProfile"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintWidth="0.75"
         style="@style/message_bubble"/>
 
     <TextView

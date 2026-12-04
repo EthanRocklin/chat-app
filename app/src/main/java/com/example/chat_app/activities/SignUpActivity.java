@@ -284,8 +284,10 @@ public class SignUpActivity extends AppCompatActivity {
                     highlightInputField(binding.inputConfirmPassword, TriState.TRUE);
                     // Configures data values in the preferenceManager
                     preferenceManager.putBoolean(Constants.KEY_IS_SIGNED_IN, true);
+                    preferenceManager.putString(Constants.KEY_USER_ID, documentReference.getId());
                     preferenceManager.putString(Constants.KEY_FIRST_NAME, binding.inputFirstName.getText().toString());
                     preferenceManager.putString(Constants.KEY_LAST_NAME, binding.inputLastName.getText().toString());
+                    preferenceManager.putString(Constants.KEY_EMAIL, binding.inputEmail.getText().toString());
                     preferenceManager.putString(Constants.KEY_IMAGE, encodedImage);
                     // Creates a new Intent for starting the application's main activity upon successful account creation
                     Intent intent = new Intent(getApplicationContext(), MainActivity.class);
