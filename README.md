@@ -8,6 +8,8 @@ Available Features:
    - Seeing existing chats with users on the main page directly after logging in.
    - Sending text messages directly to other users within a vibrant user interface.
 
+Demonstration Video: https://youtu.be/iEFwchjyD4Q
+
 Demonstration Screenshots:
 
 App Icon and Login page
